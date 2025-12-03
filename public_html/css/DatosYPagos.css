@@ -257,3 +257,164 @@ body {
 .toast.info {
     background: #3498db;     /* azul */
 }
+
+
+/* =====================================================
+      📱 RESPONSIVE – MODO CELULAR (≤ 768px)
+===================================================== */
+@media (max-width: 768px) {
+
+    /* 🧱 Cambiar de dos columnas → una columna */
+    .checkout-wrapper {
+        grid-template-columns: 1fr !important;
+        gap: 20px;
+        width: 95%;
+        margin: auto;
+    }
+
+    /* 📦 Ajustar tarjetas */
+    .checkout-card {
+        padding: 22px;
+        border-radius: 16px;
+    }
+
+    /* 📦 Título */
+    .titulo-pagina {
+        font-size: 26px;
+        margin-bottom: 15px;
+        margin-top: 15px;
+    }
+
+    /* 🧩 Inputs más cómodos */
+    .row-3,
+    .row-2 {
+        grid-template-columns: 1fr !important;
+        gap: 12px;
+    }
+
+    .input-box input,
+    .input-box select {
+        font-size: 15px;
+        padding: 12px;
+    }
+
+    /* 📦 Selector de pago */
+    .payment-selector {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 10px;
+    }
+
+    .pay-btn {
+        padding: 10px 0;
+        font-size: 15px;
+    }
+
+    /* 📄 Contenedor del método de pago */
+    .payment-content {
+        padding: 18px;
+        max-height: 300px;
+    }
+
+    .qrImagen {
+        width: 200px;
+    }
+
+    /* 🧾 Resumen más compacto */
+    .resumen-box .linea-item {
+        grid-template-columns: 1fr 40px 70px;
+        font-size: 14px;
+    }
+
+    .resumen-box .total-final {
+        font-size: 17px;
+    }
+
+    /* 🟥 Botón confirmar */
+    .btn-confirmar {
+        font-size: 17px;
+        padding: 14px;
+        margin-top: 20px;
+    }
+}
+
+/* =====================================================
+   📱 MEJORA VISUAL DE MÉTODO DE PAGO – MOBILE
+===================================================== */
+@media (max-width: 768px) {
+
+    /* Contenedor de los métodos de pago */
+    .payment-selector {
+        display: flex !important;
+        overflow-x: auto;
+        gap: 10px;
+        padding-bottom: 5px;
+        scroll-snap-type: x mandatory;
+    }
+
+    .payment-selector::-webkit-scrollbar {
+        height: 6px;
+    }
+    .payment-selector::-webkit-scrollbar-thumb {
+        background: #e0e0e0;
+        border-radius: 10px;
+    }
+
+    /* Botones tipo “tarjeta seleccionable” */
+    .pay-btn {
+        min-width: 120px;
+        padding: 12px 0;
+        border-radius: 14px;
+        font-size: 16px;
+        font-weight: 700;
+        scroll-snap-align: center;
+        background: #f3f3f3;
+        border: 2px solid transparent;
+    }
+
+    .pay-btn.active {
+        background: #EE5345;
+        border-color: #d43a2f;
+        color: white;
+        transform: scale(1.03);
+    }
+
+    /* Caja del contenido de pago */
+    .payment-content {
+        background: white;
+        border-radius: 16px;
+        padding: 18px 20px;
+        border: 1px solid #eee;
+        max-height: none;       /* ← elimina ese scroll feo */
+        overflow: visible;
+        margin-top: 15px;
+    }
+
+    .payment-content h3 {
+        margin-bottom: 12px;
+        font-size: 18px;
+        font-weight: 700;
+        color: #222;
+    }
+
+    /* Inputs más compactos */
+    .payment-content .input-box input {
+        padding: 12px;
+        font-size: 15px;
+        border-radius: 12px;
+    }
+
+    /* QR más ordenado */
+    .qrImagen {
+        width: 200px;
+        margin-top: 10px;
+        border-radius: 14px;
+    }
+
+    /* Botón Finalizar */
+    .btn-confirmar {
+        margin-top: 30px;
+        padding: 16px;
+        font-size: 18px;
+        border-radius: 50px;
+    }
+}

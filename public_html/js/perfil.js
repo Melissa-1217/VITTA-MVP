@@ -6,6 +6,10 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
+    if (usuario.rol !== "cliente") {
+        window.location.href = "admin.html";
+        return;
+    }
     const correoClave = usuario.correo;
 
     // ===================== UBIGEO =====================
@@ -93,14 +97,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ===================== EDITAR NOMBRE =====================
-function abrirEditarNombre() {
-    tituloEdicion.textContent = "Editar nombre y apellidos";
+    function abrirEditarNombre() {
+        tituloEdicion.textContent = "Editar nombre y apellidos";
 
-    // Cargar apellidos REALES desde el registro
-    let apeP = usuario.apePat || "";
-    let apeM = usuario.apeMat || "";
+        // Cargar apellidos REALES desde el registro
+        let apeP = usuario.apePat || "";
+        let apeM = usuario.apeMat || "";
 
-    formEdicion.innerHTML = `
+        formEdicion.innerHTML = `
         <p class="ayuda-edicion">
             Modifica tus datos personales. Serán usados para tus compras y facturación.
         </p>
@@ -126,33 +130,33 @@ function abrirEditarNombre() {
         </div>
     `;
 
-    formEdicion.onsubmit = e => {
-        e.preventDefault();
+        formEdicion.onsubmit = e => {
+            e.preventDefault();
 
-        const nombre = document.getElementById("editarNombre").value.trim();
-        const apeP = document.getElementById("editarApeP").value.trim();
-        const apeM = document.getElementById("editarApeM").value.trim();
+            const nombre = document.getElementById("editarNombre").value.trim();
+            const apeP = document.getElementById("editarApeP").value.trim();
+            const apeM = document.getElementById("editarApeM").value.trim();
 
-        // Guardar cambios en usuario activo
-        usuario.nombre = nombre;
-        usuario.apePat = apeP;
-        usuario.apeMat = apeM;
+            // Guardar cambios en usuario activo
+            usuario.nombre = nombre;
+            usuario.apePat = apeP;
+            usuario.apeMat = apeM;
 
-        guardarUsuarioActual();
-        renderDatosPersonales();
-        cerrarPanel();
-    };
+            guardarUsuarioActual();
+            renderDatosPersonales();
+            cerrarPanel();
+        };
 
-    formEdicion.querySelector("#btnCancelarEdicion").onclick = cerrarPanel;
-    abrirPanel();
-}
+        formEdicion.querySelector("#btnCancelarEdicion").onclick = cerrarPanel;
+        abrirPanel();
+    }
 
 
 // ===================== EDITAR DOCUMENTO =====================
-function abrirEditarDocumento() {
-    tituloEdicion.textContent = usuario.numeroDocumento ? "Editar documento" : "Agregar documento";
+    function abrirEditarDocumento() {
+        tituloEdicion.textContent = usuario.numeroDocumento ? "Editar documento" : "Agregar documento";
 
-    formEdicion.innerHTML = `
+        formEdicion.innerHTML = `
       <div class="campo-form">
         <label>Tipo de documento <span style="color:red">*</span></label>
         <select id="tipoDocSelect">
@@ -174,46 +178,46 @@ function abrirEditarDocumento() {
       </div>
     `;
 
-    const tipoSelect = document.getElementById("tipoDocSelect");
-    const numInput = document.getElementById("numDocInput");
+        const tipoSelect = document.getElementById("tipoDocSelect");
+        const numInput = document.getElementById("numDocInput");
 
-    tipoSelect.value = usuario.tipoDocumento || "";
+        tipoSelect.value = usuario.tipoDocumento || "";
 
-    // Validación dinámica
-    numInput.addEventListener("input", () => {
-        if (tipoSelect.value === "DNI") {
-            numInput.value = numInput.value.replace(/[^0-9]/g, "").slice(0, 8);
-        }
-    });
+        // Validación dinámica
+        numInput.addEventListener("input", () => {
+            if (tipoSelect.value === "DNI") {
+                numInput.value = numInput.value.replace(/[^0-9]/g, "").slice(0, 8);
+            }
+        });
 
-    formEdicion.onsubmit = e => {
-        e.preventDefault();
+        formEdicion.onsubmit = e => {
+            e.preventDefault();
 
-        if (!tipoSelect.value) {
-            alert("Seleccione un tipo de documento.");
-            return;
-        }
-        if (!numInput.value.trim()) {
-            alert("Ingrese el número de documento.");
-            return;
-        }
+            if (!tipoSelect.value) {
+                alert("Seleccione un tipo de documento.");
+                return;
+            }
+            if (!numInput.value.trim()) {
+                alert("Ingrese el número de documento.");
+                return;
+            }
 
-        if (tipoSelect.value === "DNI" && numInput.value.length !== 8) {
-            alert("El DNI debe tener 8 dígitos.");
-            return;
-        }
+            if (tipoSelect.value === "DNI" && numInput.value.length !== 8) {
+                alert("El DNI debe tener 8 dígitos.");
+                return;
+            }
 
-        usuario.tipoDocumento = tipoSelect.value;
-        usuario.numeroDocumento = numInput.value.trim();
+            usuario.tipoDocumento = tipoSelect.value;
+            usuario.numeroDocumento = numInput.value.trim();
 
-        guardarUsuarioActual();
-        renderDatosPersonales();
-        cerrarPanel();
-    };
+            guardarUsuarioActual();
+            renderDatosPersonales();
+            cerrarPanel();
+        };
 
-    formEdicion.querySelector("#btnCancelarEdicion").onclick = cerrarPanel;
-    abrirPanel();
-}
+        formEdicion.querySelector("#btnCancelarEdicion").onclick = cerrarPanel;
+        abrirPanel();
+    }
 
     // ===================== EDITAR CELULAR =====================
     function abrirEditarCelular() {
@@ -255,9 +259,7 @@ function abrirEditarDocumento() {
         abrirPanel();
     }
 
-    // ============================================================
     // ====================== PANEL EDICIÓN ========================
-    // ============================================================
     function abrirPanel() {
         overlayEdicion.classList.add("visible");
     }

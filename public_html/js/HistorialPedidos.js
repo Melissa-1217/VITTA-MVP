@@ -41,7 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <td style="position:relative;">
                     <button class="btn-menu" onclick="toggleMenu(${index})">⋮</button>
                     <div class="menu-opciones" id="menu-${index}">
-                        <button onclick="verDetalle(${index})">Ver Boucher</button>
+                        <button onclick="verDetalle(${index})">Ver Boleta</button>
                     </div>
                 </td>
             </tr>

@@ -7,10 +7,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const toast = document.getElementById("toast");
         toast.textContent = mensaje;
         toast.className = `toast ${tipo} show`;
-
         setTimeout(() => toast.classList.remove("show"), 2500);
     }
-
 
     /* ============================================================
        VALIDAR SESIÓN
@@ -69,26 +67,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
     dep.addEventListener("change", cargarProvincias);
     prov.addEventListener("change", cargarDistritos);
-
     cargarDepartamentos();
 
 
     /* ============================================================
        AUTOCARGAR DATOS DEL USUARIO
     ============================================================ */
-    document.getElementById("nombreInput").value = usuario.nombre || "";
-    document.getElementById("apellidoPInput").value = usuario.apePat || "";
-    document.getElementById("apellidoMInput").value = usuario.apeMat || "";
-    document.getElementById("correoInput").value = usuario.correo || "";
-    document.getElementById("telefonoInput").value = usuario.telefono || "";
+    nombreInput.value = usuario.nombre || "";
+    apellidoPInput.value = usuario.apePat || "";
+    apellidoMInput.value = usuario.apeMat || "";
+    correoInput.value = usuario.correo || "";
+    telefonoInput.value = usuario.telefono || "";
 
-    const tipoDocInput = document.getElementById("tipoDocInput");
     tipoDocInput.value = usuario.tipoDocumento;
     tipoDocInput.readOnly = true;
 
-    const numDocInput = document.getElementById("numeroDocInput");
-    numDocInput.value = usuario.numeroDocumento;
-    numDocInput.readOnly = true;
+    numeroDocInput.value = usuario.numeroDocumento;
+    numeroDocInput.readOnly = true;
 
 
     /* ============================================================
@@ -110,7 +105,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }, 40);
         }, 40);
 
-        document.getElementById("direccionExactaInput").value = principal.direccion;
+        direccionExactaInput.value = principal.direccion;
     }
 
 
@@ -177,7 +172,7 @@ document.addEventListener("DOMContentLoaded", () => {
         boton.classList.add("active");
     }
 
-    document.getElementById("payTarjeta").onclick = () => {
+    payTarjeta.onclick = () => {
         activar(payTarjeta);
         paymentContent.innerHTML = `
             <h3>Pago con Tarjeta</h3>
@@ -206,7 +201,7 @@ document.addEventListener("DOMContentLoaded", () => {
         `;
     };
 
-    document.getElementById("payYape").onclick = () => {
+    payYape.onclick = () => {
         activar(payYape);
         paymentContent.innerHTML = `
             <h3>Paga con Yape</h3>
@@ -214,7 +209,7 @@ document.addEventListener("DOMContentLoaded", () => {
         `;
     };
 
-    document.getElementById("payPlin").onclick = () => {
+    payPlin.onclick = () => {
         activar(payPlin);
         paymentContent.innerHTML = `
             <h3>Paga con Plin</h3>
@@ -222,58 +217,49 @@ document.addEventListener("DOMContentLoaded", () => {
         `;
     };
 
-    // Mostrar tarjeta por defecto
-    payTarjeta.click();
+    payTarjeta.click(); // tarjeta por defecto
 
 
     /* ============================================================
        FINALIZAR PAGO
     ============================================================ */
-    document.getElementById("btnFinalizarPago").onclick = () => {
+    btnFinalizarPago.onclick = () => {
 
         /* VALIDAR DATOS PERSONALES */
-        const nombre = nombreInput.value.trim();
-        const apeP = apellidoPInput.value.trim();
-        const apeM = apellidoMInput.value.trim();
-        const telefono = telefonoInput.value.trim();
-        const tipoDoc = tipoDocInput.value.trim();
-        const numDoc = numeroDocInput.value.trim();
+        if (!nombreInput.value.trim() ||
+            !apellidoPInput.value.trim() ||
+            !apellidoMInput.value.trim() ||
+            !telefonoInput.value.trim() ||
+            !tipoDocInput.value.trim() ||
+            !numeroDocInput.value.trim()) {
 
-        if (!nombre || !apeP || !apeM || !telefono || !tipoDoc || !numDoc) {
             mostrarToast("Completa todos los datos personales.");
             return;
         }
 
-
         /* VALIDAR DIRECCIÓN */
-        const depVal = dep.value.trim();
-        const provVal = prov.value.trim();
-        const distVal = dist.value.trim();
-        const dirExacta = direccionExactaInput.value.trim();
-
-        if (!depVal || !provVal || !distVal || !dirExacta) {
+        if (!dep.value || !prov.value || !dist.value || !direccionExactaInput.value.trim()) {
             mostrarToast("Completa toda la información de tu dirección.");
             return;
         }
 
-
         /* VALIDAR MÉTODO DE PAGO */
-        let metodoReadable = "";
+        let metodoPago = "";
 
         if (payTarjeta.classList.contains("active")) {
-            metodoReadable = "Tarjeta";
+            metodoPago = "Tarjeta";
 
-            const cardNumber = cardNumberInput.value || "";
-            const mes = cardMes.value || "";
-            const anio = cardAnio.value || "";
-            const cvv = cardCVV.value || "";
+            const num = document.getElementById("cardNumber").value.trim();
+            const mes = document.getElementById("cardMes").value.trim();
+            const anio = document.getElementById("cardAnio").value.trim();
+            const cvv = document.getElementById("cardCVV").value.trim();
 
-            if (!cardNumber || !mes || !anio || !cvv) {
+            if (!num || !mes || !anio || !cvv) {
                 mostrarToast("Completa todos los campos de la tarjeta.");
                 return;
             }
 
-            if (cardNumber.length !== 16) {
+            if (num.length !== 16) {
                 mostrarToast("El número de tarjeta debe tener 16 dígitos.");
                 return;
             }
@@ -284,10 +270,10 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
         } else if (payYape.classList.contains("active")) {
-            metodoReadable = "Yape";
+            metodoPago = "Yape";
 
         } else if (payPlin.classList.contains("active")) {
-            metodoReadable = "Plin";
+            metodoPago = "Plin";
 
         } else {
             mostrarToast("Selecciona un método de pago.");
@@ -295,40 +281,41 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
 
-        /* ARMAR PRODUCTOS DEL CARRITO */
-        const carritoPlano = JSON.parse(localStorage.getItem("carrito")) || [];
+        /* ============================================================
+           ARMAR PRODUCTOS DEL CARRITO
+        ============================================================ */
+        const plano = JSON.parse(localStorage.getItem("carrito")) || [];
         const agrupados = {};
-
-        carritoPlano.forEach(p => {
+        plano.forEach(p => {
             if (!agrupados[p.id]) agrupados[p.id] = { ...p, cantidad: 0 };
             agrupados[p.id].cantidad++;
         });
 
         const productos = Object.values(agrupados);
 
-        const subtotal = productos.reduce((a, i) => a + (i.precio * i.cantidad), 0);
+        const subtotal = productos.reduce((a, i) => a + i.precio * i.cantidad, 0);
         const envio = 5;
         const total = subtotal + envio;
 
 
-        /* OBJETO FINAL */
+        /* OBJETO COMPLETO */
         const resumenCompra = {
             comprador: {
-                nombre,
-                apellidoP: apeP,
-                apellidoM: apeM,
+                nombre: nombreInput.value,
+                apellidoP: apellidoPInput.value,
+                apellidoM: apellidoMInput.value,
                 correo: usuario.correo,
-                telefono,
-                tipoDoc,
-                numDoc
+                telefono: telefonoInput.value,
+                tipoDoc: tipoDocInput.value,
+                numDoc: numeroDocInput.value
             },
             direccion: {
-                departamento: depVal,
-                provincia: provVal,
-                distrito: distVal,
-                direccionExacta: dirExacta
+                departamento: dep.value,
+                provincia: prov.value,
+                distrito: dist.value,
+                direccionExacta: direccionExactaInput.value
             },
-            metodoPago: metodoReadable,
+            metodoPago,
             productos,
             envio,
             subtotal,
@@ -341,28 +328,26 @@ document.addEventListener("DOMContentLoaded", () => {
         /* ============================================================
            GUARDAR EN HISTORIAL
         ============================================================ */
-        let listaHistorial = JSON.parse(localStorage.getItem(`historial_${usuario.correo}`)) || [];
+        let historial = JSON.parse(localStorage.getItem(`historial_${usuario.correo}`)) || [];
 
-        const pedidoHistorial = {
-            id: listaHistorial.length + 1,
+        historial.unshift({
+            id: historial.length + 1,
             fecha: new Date().toLocaleDateString("es-PE"),
-            metodoPago: metodoReadable,
+            metodoPago,
             total,
             productos,
             comprador: resumenCompra.comprador,
             direccion: resumenCompra.direccion,
             envio
-        };
+        });
 
-        listaHistorial.unshift(pedidoHistorial);
-        localStorage.setItem(`historial_${usuario.correo}`, JSON.stringify(listaHistorial));
+        localStorage.setItem(`historial_${usuario.correo}`, JSON.stringify(historial));
 
 
         /* ============================================================
-           MOSTRAR MODAL Y REDIRECCIÓN
+           MOSTRAR MODAL Y REDIRIGIR
         ============================================================ */
-        document.getElementById("modalCompra").style.display = "flex";
-
+        modalCompra.style.display = "flex";
         localStorage.removeItem("carrito");
 
         setTimeout(() => {

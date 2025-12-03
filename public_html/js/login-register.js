@@ -47,7 +47,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (usuario) {
             localStorage.setItem("usuarioActivo", JSON.stringify(usuario));
-            window.location.href = "index.html";
+            
+            if (usuario.rol !== "admin") {
+                window.location.href = "index.html";
+            }
+            else{
+                window.location.href = "admin.html";
+            }
+
         } else {
             if (errorBox) {
                 errorBox.textContent = "Correo o contraseña incorrectos.";

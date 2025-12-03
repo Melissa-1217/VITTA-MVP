@@ -364,3 +364,17 @@ h1 {
     font-size: 15px;
     color: #777;
 }
+
+/* =============== MODAL ELIMINAR PRODUCTO =============== */
+#modalEliminar .modal-box h3 {
+    color: #EE5345;
+}
+
+#modalEliminar .btn-login {
+    background: #EE5345;
+    color: white;
+}
+
+#modalEliminar .btn-login:hover {
+    background: #d33628;
+}

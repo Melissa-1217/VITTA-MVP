@@ -1,9 +1,20 @@
 // PANEL DE ADMINISTRACIÓN – Vitta
 document.addEventListener("DOMContentLoaded", () => {
 
-    // =========================
+    const usuario = JSON.parse(localStorage.getItem("usuarioActivo"));
+
+    // No hay usuario → login
+    if (!usuario) {
+        window.location.href = "login-register.html";
+        return;
+    }
+
+    // Hay usuario pero NO es admin → perfil
+    if (usuario.rol !== "admin") {
+        window.location.href = "perfil.html";
+        return;
+    }
     // SELECTORES
-    // =========================
     const botonesLaterales = document.querySelectorAll(".boton-lateral-admin");
     const tabsSuperiores = document.querySelectorAll(".tab-admin");
     const vistas = document.querySelectorAll(".vista-admin");
@@ -29,9 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const btnSalirLateral = document.getElementById("btnSalirLateral");
 
 
-    // =========================
     // LOCAL STORAGE HELPERS
-    // =========================
     const obtenerProductos = () => JSON.parse(localStorage.getItem("productos")) || [];
     const guardarProductos = lista => localStorage.setItem("productos", JSON.stringify(lista));
 
@@ -41,18 +50,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const obtenerUsuario = () => JSON.parse(localStorage.getItem("usuarioActivo")) || null;
 
 
-    // =========================
     // CATEGORÍAS POR DEFECTO
-    // =========================
     const categoriasPorDefecto = [
-        { id: 1, nombre: "Bebidas", slug: "bebidas", img: "img/Categorias/bebidas.jpg" },
-        { id: 2, nombre: "Snacks", slug: "snacks", img: "img/Categorias/abarrotes.jpg" },
-        { id: 3, nombre: "Frutas y Verduras", slug: "frutas-verduras", img: "img/Categorias/abarrotes.jpg" },
-        { id: 4, nombre: "Lácteos", slug: "lacteos", img: "img/Categorias/lacteos.jpg" },
-        { id: 5, nombre: "Aceites", slug: "aceites", img: "img/Categorias/abarrotes_2.jpg" },
-        { id: 6, nombre: "Granos y Harinas", slug: "granos-harina", img: "img/Categorias/granos.jpg" },
-        { id: 7, nombre: "Embutidos", slug: "embutidos", img: "img/Categorias/Embutidos.jpg" },
-        { id: 8, nombre: "Ofertas", slug: "ofertas", img: "img/Categorias/promociones.jpg" }
+        {id: 1, nombre: "Bebidas", slug: "bebidas", img: "img/Categorias/bebidas.jpg"},
+        {id: 2, nombre: "Snacks", slug: "snacks", img: "img/Categorias/abarrotes.jpg"},
+        {id: 3, nombre: "Frutas y Verduras", slug: "frutas-verduras", img: "img/Categorias/abarrotes.jpg"},
+        {id: 4, nombre: "Lácteos", slug: "lacteos", img: "img/Categorias/lacteos.jpg"},
+        {id: 5, nombre: "Aceites", slug: "aceites", img: "img/Categorias/abarrotes_2.jpg"},
+        {id: 6, nombre: "Granos y Harinas", slug: "granos-harina", img: "img/Categorias/granos.jpg"},
+        {id: 7, nombre: "Embutidos", slug: "embutidos", img: "img/Categorias/Embutidos.jpg"},
+        {id: 8, nombre: "Ofertas", slug: "ofertas", img: "img/Categorias/promociones.jpg"}
     ];
 
     if (!localStorage.getItem("categorias")) {
@@ -60,9 +67,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    // =========================
     // CAMBIO DE VISTAS
-    // =========================
     function cambiarVista(vista) {
 
         botonesLaterales.forEach(b =>
@@ -87,9 +92,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
-    // =========================
     // CERRAR SESIÓN
-    // =========================
     if (btnSalirLateral) {
         btnSalirLateral.addEventListener("click", () => {
             localStorage.removeItem("usuarioActivo");
@@ -98,9 +101,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    // =========================
     // CRUD CATEGORÍAS
-    // =========================
     if (btnNuevaCategoria) {
         btnNuevaCategoria.addEventListener("click", () => abrirModalCategoria());
     }
@@ -114,7 +115,8 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("categoriaImagenUrl").value = data ? data.img : "";
 
         const inputFile = document.getElementById("categoriaImagenArchivo");
-        if (inputFile) inputFile.value = "";
+        if (inputFile)
+            inputFile.value = "";
     }
 
     document.querySelectorAll("[data-close-modal='categoria']").forEach(btn => {
@@ -137,11 +139,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (id) {
                 categorias = categorias.map(c =>
-                    c.id == id ? { id: Number(id), nombre, slug, img } : c
+                    c.id == id ? {id: Number(id), nombre, slug, img} : c
                 );
             } else {
                 const nuevoID = categorias.length ? Math.max(...categorias.map(c => c.id)) + 1 : 1;
-                categorias.push({ id: nuevoID, nombre, slug, img });
+                categorias.push({id: nuevoID, nombre, slug, img});
             }
 
             guardarCategorias(categorias);
@@ -155,7 +157,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function cargarCategorias() {
         const categorias = obtenerCategorias();
-        if (!tablaCategoriasBody) return;
+        if (!tablaCategoriasBody)
+            return;
 
         tablaCategoriasBody.innerHTML = "";
 
@@ -207,19 +210,20 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("productoStock").value = prod ? prod.stock : "";
 
         document.getElementById("productoImagenUrl").value =
-            prod ? prod.imagenPrincipal : "";
+                prod ? prod.imagenPrincipal : "";
 
         document.getElementById("productoMiniaturas").value =
-            prod && prod.miniaturas ? prod.miniaturas.join(", ") : "";
+                prod && prod.miniaturas ? prod.miniaturas.join(", ") : "";
 
         document.getElementById("productoDescripcionBreve").value =
-            prod ? prod.descripcionBreve : "";
+                prod ? prod.descripcionBreve : "";
 
         document.getElementById("productoDescripcionDetalles").value =
-            prod ? prod.descripcionDetalles : "";
+                prod ? prod.descripcionDetalles : "";
 
         const inputFile = document.getElementById("productoImagenArchivo");
-        if (inputFile) inputFile.value = "";
+        if (inputFile)
+            inputFile.value = "";
     }
 
     document.querySelectorAll("[data-close-modal='producto']").forEach(btn => {
@@ -261,7 +265,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const nuevoProducto = {
                 id: id ? Number(id) :
-                    (productos.length ? Math.max(...productos.map(p => p.id)) + 1 : 1),
+                        (productos.length ? Math.max(...productos.map(p => p.id)) + 1 : 1),
                 nombre,
                 categoria,
                 precio,
@@ -291,7 +295,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const productos = obtenerProductos();
         const categorias = obtenerCategorias();
 
-        if (!tablaProductosBody) return;
+        if (!tablaProductosBody)
+            return;
 
         tablaProductosBody.innerHTML = "";
 
@@ -318,7 +323,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const selectCategoria = document.getElementById("productoCategoria");
         if (selectCategoria) {
             selectCategoria.innerHTML =
-                categorias.map(c => `<option value="${c.slug}">${c.nombre}</option>`).join("");
+                    categorias.map(c => `<option value="${c.slug}">${c.nombre}</option>`).join("");
         }
     }
 
@@ -342,7 +347,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const productos = obtenerProductos();
         const categorias = obtenerCategorias();
 
-        if (!tablaInventarioBody) return;
+        if (!tablaInventarioBody)
+            return;
 
         tablaInventarioBody.innerHTML = "";
 
@@ -369,7 +375,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         productos = productos.map(p =>
             p.id !== id ? p :
-                { ...p, stock: Math.max(0, p.stock + valor) }
+                    {...p, stock: Math.max(0, p.stock + valor)}
         );
 
         guardarProductos(productos);
@@ -386,7 +392,8 @@ document.addEventListener("DOMContentLoaded", () => {
     function cargarPerfil() {
         const usuario = obtenerUsuario();
 
-        if (!usuario) return;
+        if (!usuario)
+            return;
 
         perfilNombre.value = usuario.nombre || "";
         perfilApellido.value = usuario.apellido || "";
@@ -399,7 +406,8 @@ document.addEventListener("DOMContentLoaded", () => {
             e.preventDefault();
 
             const usuario = obtenerUsuario();
-            if (!usuario) return;
+            if (!usuario)
+                return;
 
             usuario.nombre = perfilNombre.value.trim();
             usuario.apellido = perfilApellido.value.trim();

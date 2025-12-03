@@ -264,3 +264,99 @@ a {
     color: #fff;
     border-color: #EE5345;
 }
+/* =========================
+   CARRUSEL DE CATEGORÍAS
+========================= */
+
+.carrusel-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.carrusel-categorias {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 10px 5px;
+}
+
+.carrusel-categorias::-webkit-scrollbar {
+    display: none;
+}
+
+.tarjeta-categoria {
+    flex: 0 0 230px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 10px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    cursor: pointer;
+    transition: transform .2s;
+}
+
+.tarjeta-categoria:hover {
+    transform: translateY(-3px);
+}
+
+.figura-categoria {
+    height: 130px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f4f4f4;
+}
+
+.figura-categoria img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* BOTONES DEL CARRUSEL */
+
+.carrusel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: white;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    color: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .2s;
+}
+
+.carrusel-btn:hover {
+    background: #f2f2f2;
+}
+
+.carrusel-prev {
+    left: -18px;
+}
+
+.carrusel-next {
+    right: -18px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px) {
+    .tarjeta-categoria {
+        flex: 0 0 180px;
+    }
+}
+
+@media(max-width: 480px) {
+    .tarjeta-categoria {
+        flex: 0 0 150px;
+    }
+}

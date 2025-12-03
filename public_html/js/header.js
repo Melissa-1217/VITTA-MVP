@@ -47,16 +47,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
 
             </div>
-
-            <!-- CATEGORÍAS -->
-            <div class="contenedor categorias">
-                <a href="index.html"><button class="ficha activa">Todo</button></a>
-                <form action="Categorias.html"><button class="ficha">Bebidas</button></form>
-                <form action="Categorias.html"><button class="ficha">Snacks</button></form>
-                <form action="Categorias.html"><button class="ficha">Frutas y Verduras</button></form>
-                <form action="Categorias.html"><button class="ficha">Lácteos</button></form>
-                <form action="Categorias.html"><button class="ficha">Ofertas</button></form>
-            </div>
         </header>
 
         <!-- PANEL MÓVIL -->
@@ -87,16 +77,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     <span class="contador" id="carritoContadorMovil">0</span>
                 </button>
                 <a class="boton.header" href="Carrito.html">Ver carrito</a>
-            </div>
-
-            <div class="seccion-titulo">Categorías</div>
-            <div class="lista-categorias">
-                <a href="index.html"><button class="ficha activa">Todo</button></a>
-                <form action="Categorias.html"><button class="ficha">Bebidas</button></form>
-                <form action="Categorias.html"><button class="ficha">Snacks</button></form>
-                <form action="Categorias.html"><button class="ficha">Frutas y Verduras</button></form>
-                <form action="Categorias.html"><button class="ficha">Lácteos</button></form>
-                <form action="Categorias.html"><button class="ficha">Ofertas</button></form>
             </div>
         </aside>
     `;
