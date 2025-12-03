@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="icon" type="image/png" href="img/iconos/IconoP.png"/>
+        <title>Listado de Categoría – Tu Marca</title>
+        <link rel="stylesheet" href="css/categorias.css" />
+        <link rel="stylesheet" href="css/header.css">
+        <link rel="stylesheet" href="css/footer.css">
+    </head>
+
+    <body>
+        <script src="js/header.js"></script>
+        <main class="contenedor pagina-listado">
+            <!-- Categorías destacadas (solo visual) -->
+            <section class="bloque-categorias" aria-label="Explora por categoría">
+                <h1 class="bloque-titulo">Explora por categoría</h1>
+                <div class="cuadricula-categorias">
+                    <button class="tarjeta-categoria">
+                        <div class="figura-categoria">
+                            <img src="img/Categorias/abarrotes_2.jpg" alt="Abarrotes" />
+                        </div>
+                        <span class="nombre-categoria">Abarrotes</span>
+                    </button>
+                    <button class="tarjeta-categoria">
+                        <div class="figura-categoria">
+                            <img src="img/Categorias/bebidas_2.jpg" alt="Bebidas" />
+                        </div>
+                        <span class="nombre-categoria">Bebidas</span>
+                    </button>
+                    <button class="tarjeta-categoria">
+                        <div class="figura-categoria">
+                            <img src="img/Categorias/lacteos_2.jpg" alt="Lácteos" />
+                        </div>
+                        <span class="nombre-categoria">Lácteos</span>
+                    </button>
+                    <button class="tarjeta-categoria">
+                        <div class="figura-categoria">
+                            <img src="img/Categorias/Embutidos.jpg" alt="Limpieza" />
+                        </div>
+                        <span class="nombre-categoria">Embutidos</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Barra de filtros (solo UI, sin funcionalidad) -->
+            <section class="barra-filtros" aria-label="Filtros de productos">
+                <div class="grupo-chips">
+                    <button class="chip-filtro">Ofertas</button>
+                    <button class="chip-filtro">En stock</button>
+                    <span class="texto-suave separador">Precio:</span>
+                    <button class="chip-filtro">Menos de S/ 50</button>
+                    <button class="chip-filtro">S/ 50 – 100</button>
+                    <button class="chip-filtro">Más de S/ 100</button>
+                </div>
+                <div class="ordenar">
+                    <label for="orden" class="texto-suave">Ordenar:</label>
+                    <select id="orden" class="selector-orden">
+                        <option>Relevancia</option>
+                        <option>Precio: menor a mayor</option>
+                        <option>Precio: mayor a menor</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Grilla de productos (estática) -->
+            <section class="cuadricula-productos" aria-label="Listado de productos">
+                <article class="tarjeta-producto">
+                    <div class="imagen-producto img-a">
+                        <img src="img/Productos/Promociones/canasta_1.jpg" alt="Canasta Abarrotes" />
+                        <div class="banderas">
+                            <span class="bandera">-30%</span>
+                            <span class="bandera">En stock</span>
+                        </div>
+                    </div>
+                    <div class="cuerpo-producto">
+                        <h2 class="titulo-producto">Canasta de Frutas y Verduras</h2>
+                        <p class="precio-producto"><strong>S/ 29.90</strong></p>
+                        <p class="descripcion-producto">Combo de básicos para el hogar.</p>
+                        <div class="acciones-producto">
+                            <a class="boton boton-relleno" href="Carrito.html">Agregar</a>
+                            <a class="boton" href="#">Ver detalle</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta-producto">
+                    <div class="imagen-producto">
+                        <img class="" src="img/Productos/bebidas/JuegoDeNaranja.png" alt="Jugo de naranja" />
+                        <div class="banderas">
+                            <span class="bandera">En stock</span>
+                        </div>
+                    </div>
+                    <div class="cuerpo-producto">
+                        <h2 class="titulo-producto">Jugo de naranja</h2>
+                        <p class="precio-producto"><strong>S/ 7.50</strong></p>
+                        <p class="descripcion-producto">Natural y sin preservantes.</p>
+                        <div class="acciones-producto">
+                            <a class="boton boton-relleno" href="Carrito.html">Agregar</a>
+                            <a class="boton" href="#">Ver detalle</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta-producto">
+                    <div class="imagen-producto">
+                        <img src="img/Productos/aceites/aceiteVegetal.png" alt="Aceite vegetal" />
+                        <div class="banderas">
+                            <span class="bandera">-10%</span>
+                        </div>
+                    </div>
+                    <div class="cuerpo-producto">
+                        <h2 class="titulo-producto">Aceite vegetal</h2>
+                        <p class="precio-producto"><strong>S/ 11.90</strong></p>
+                        <p class="descripcion-producto">Rinde más por litro.</p>
+                        <div class="acciones-producto">
+                            <a class="boton boton-relleno" href="Carrito.html">Agregar</a>
+                            <a class="boton" href="#">Ver detalle</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta-producto">
+                    <div class="imagen-producto">
+                        <img src="img/Productos/lacteos/LecheGloria.svg" alt="Yogurt natural" />
+                        <div class="banderas">
+                            <span class="bandera">En stock</span>
+                        </div>
+                    </div>
+                    <div class="cuerpo-producto">
+                        <h2 class="titulo-producto">Leche Gloria</h2>
+                        <p class="precio-producto"><strong>S/ 7.20</strong></p>
+                        <p class="descripcion-producto">Fuente de calcio y probióticos.</p>
+                        <div class="acciones-producto">
+                            <a class="boton boton-relleno" href="Carrito.html">Agregar</a>
+                            <a class="boton" href="#">Ver detalle</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta-producto">
+                    <div class="imagen-producto">
+                        <img src="img/Productos/granos_y_harina/ArrozCosteño.svg" alt="Galletas integrales" />
+                        <div class="banderas">
+                            <span class="bandera">-15%</span>
+                            <span class="bandera">En stock</span>
+                        </div>
+                    </div>
+                    <div class="cuerpo-producto">
+                        <h2 class="titulo-producto">Arroz Costeño</h2>
+                        <p class="precio-producto"><strong>S/ 4.99</strong></p>
+                        <p class="descripcion-producto">
+                            Fuente de fibra.
+                        </p>
+                        <div class="acciones-producto">
+                            <a class="boton boton-relleno" href="Carrito.html">Agregar</a>
+                            <a class="boton" href="#">Ver detalle</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta-producto">
+                    <div class="imagen-producto">
+                        <img src="img/Productos/granos_y_harina/donvittorio450g.png" alt="Detergente líquido" />
+                        <div class="banderas">
+                            <span class="bandera">En stock</span>
+                        </div>
+                    </div>
+                    <div class="cuerpo-producto">
+                        <h2 class="titulo-producto">Spaghetti</h2>
+                        <p class="precio-producto"><strong>S/ 2.30</strong></p>
+                        <p class="descripcion-producto">Rinde para 30 lavadas.</p>
+                        <div class="acciones-producto">
+                            <a class="boton boton-relleno" href="Carrito.html">Agregar</a>
+                            <a class="boton" href="#">Ver detalle</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta-producto">
+                    <div class="imagen-producto">
+                        <img src="img/Productos/embutidos/polloEntero.png" alt="Arroz extra" />
+                        <div class="banderas">
+                            <span class="bandera">En stock</span>
+                        </div>
+                    </div>
+                    <div class="cuerpo-producto">
+                        <h2 class="titulo-producto">Pollo Entero</h2>
+                        <p class="precio-producto"><strong>S/ 13.00</strong></p>
+                        <p class="descripcion-producto">Grano largo, suelto.</p>
+                        <div class="acciones-producto">
+                            <a class="boton boton-relleno" href="Carrito.html">Agregar</a>
+                            <a class="boton" href="#">Ver detalle</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta-producto">
+                    <div class="imagen-producto">
+                        <img src="img/Productos/embutidos/quesoAndino.png" alt="Queso fresco" />
+                        <div class="banderas">
+                            <span class="bandera">-5%</span>
+                        </div>
+                    </div>
+                    <div class="cuerpo-producto">
+                        <h2 class="titulo-producto">Queso Andino</h2>
+                        <p class="precio-producto"><strong>S/ 12.00</strong></p>
+                        <p class="descripcion-producto">Delicioso para desayunos.</p>
+                        <div class="acciones-producto">
+                            <a class="boton boton-relleno" href="Carrito.html">Agregar</a>
+                            <a class="boton" href="#">Ver detalle</a>
+                        </div>
+                    </div>
+                </article>
+            </section>
+        </main>
+        <script src="js/footer.js"></script>
+    </body>
+</html>
